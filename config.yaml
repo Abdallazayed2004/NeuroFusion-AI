@@ -63,6 +63,6 @@ tracking:
 hosting:
   hf_repo_id: ""
   checkpoint_urls:
-    unet: ""
-    transunet: ""
-    neurofusion: ""
+    unet: "https://github.com/Abdallazayed2004/NeuroFusion-AI/releases/download/v1.0.0/unet_best.pt"
+    transunet: "https://github.com/Abdallazayed2004/NeuroFusion-AI/releases/download/v1.0.0/transunet_best.pt"
+    neurofusion: "https://github.com/Abdallazayed2004/NeuroFusion-AI/releases/download/v1.0.0/neurofusion_best.pt"
