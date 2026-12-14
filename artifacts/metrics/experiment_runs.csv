@@ -1,0 +1,6 @@
+run_name,status,duration_seconds,model_name,best_val_dice,best_val_loss,best_epoch,checkpoint_path
+unet,completed,886.69,unet,0.8255288623348599,0.3965581437306745,17,/content/NeuroFusion-AI/artifacts/checkpoints/unet_best.pt
+transunet,completed,849.09,transunet,0.8329507831484269,0.4052941341485296,15,/content/NeuroFusion-AI/artifacts/checkpoints/transunet_best.pt
+neurofusion,completed,1651.85,neurofusion,0.8482375912033489,0.3940557560750416,19,/content/NeuroFusion-AI/artifacts/checkpoints/neurofusion_best.pt
+neurofusion_cnn_only,completed,1381.21,neurofusion_cnn_only,0.8407527064846115,0.3941387023244585,19,/content/NeuroFusion-AI/artifacts/checkpoints/neurofusion_cnn_only_best.pt
+neurofusion_no_multiscale,completed,904.29,neurofusion_no_multiscale,0.8162025983768808,0.4114070933844362,9,/content/NeuroFusion-AI/artifacts/checkpoints/neurofusion_no_multiscale_best.pt

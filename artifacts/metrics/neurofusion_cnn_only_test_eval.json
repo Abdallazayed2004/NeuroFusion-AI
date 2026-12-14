@@ -1,0 +1,192 @@
+{
+  "model_name": "neurofusion_cnn_only",
+  "threshold": 0.7,
+  "empty_mask_convention": "both_empty_is_one",
+  "metrics": {
+    "dice": 0.776385646232772,
+    "iou": 0.6345019113599465,
+    "precision": 0.9253589233628013,
+    "recall": 0.6687274060879016,
+    "specificity": 0.9992413865431152,
+    "f1": 0.7763856413623527,
+    "pixel_accuracy": 0.9946575588650172,
+    "mean_slice_dice": 0.8198530422206307,
+    "mean_slice_iou": 0.7789190353540861,
+    "tumor_positive_dice": 0.7608988798379342,
+    "tumor_positive_iou": 0.6589683489054319,
+    "tp": 382920,
+    "fp": 30887,
+    "fn": 189690,
+    "tn": 40684183,
+    "n_slices": 630,
+    "n_tumor_slices": 253
+  },
+  "confusion_matrix": [
+    [
+      40684183,
+      30887
+    ],
+    [
+      189690,
+      382920
+    ]
+  ],
+  "total_params": 5973433,
+  "checkpoint_size_mb": 68.584,
+  "inference_ms_per_slice": 9.553,
+  "patient_metrics": [
+    {
+      "patient_id": "TCGA_CS_5396_20010302",
+      "dice": 0.5634,
+      "slices": 24,
+      "tumor_slices": 11
+    },
+    {
+      "patient_id": "TCGA_CS_6666_20011109",
+      "dice": 0.5912,
+      "slices": 26,
+      "tumor_slices": 11
+    },
+    {
+      "patient_id": "TCGA_CS_6669_20020102",
+      "dice": 0.8373,
+      "slices": 22,
+      "tumor_slices": 10
+    },
+    {
+      "patient_id": "TCGA_DU_5872_19950223",
+      "dice": 0.6269,
+      "slices": 71,
+      "tumor_slices": 21
+    },
+    {
+      "patient_id": "TCGA_DU_6400_19830518",
+      "dice": 0.9504,
+      "slices": 57,
+      "tumor_slices": 18
+    },
+    {
+      "patient_id": "TCGA_DU_7019_19940908",
+      "dice": 0.9201,
+      "slices": 38,
+      "tumor_slices": 11
+    },
+    {
+      "patient_id": "TCGA_DU_7304_19930325",
+      "dice": 0.7986,
+      "slices": 36,
+      "tumor_slices": 17
+    },
+    {
+      "patient_id": "TCGA_EZ_7264_20010816",
+      "dice": 0.9029,
+      "slices": 24,
+      "tumor_slices": 6
+    },
+    {
+      "patient_id": "TCGA_FG_5962_20000626",
+      "dice": 0.9229,
+      "slices": 51,
+      "tumor_slices": 26
+    },
+    {
+      "patient_id": "TCGA_FG_6689_20020326",
+      "dice": 0.7581,
+      "slices": 48,
+      "tumor_slices": 20
+    },
+    {
+      "patient_id": "TCGA_HT_7608_19940304",
+      "dice": 0.7134,
+      "slices": 28,
+      "tumor_slices": 14
+    },
+    {
+      "patient_id": "TCGA_HT_7694_19950404",
+      "dice": 0.902,
+      "slices": 21,
+      "tumor_slices": 14
+    },
+    {
+      "patient_id": "TCGA_HT_7874_19950902",
+      "dice": 0.899,
+      "slices": 20,
+      "tumor_slices": 8
+    },
+    {
+      "patient_id": "TCGA_HT_8105_19980826",
+      "dice": 0.3522,
+      "slices": 32,
+      "tumor_slices": 17
+    },
+    {
+      "patient_id": "TCGA_HT_8106_19970727",
+      "dice": 0.8439,
+      "slices": 22,
+      "tumor_slices": 13
+    },
+    {
+      "patient_id": "TCGA_HT_8114_19981030",
+      "dice": 0.9525,
+      "slices": 22,
+      "tumor_slices": 11
+    },
+    {
+      "patient_id": "TCGA_HT_A61B_19991127",
+      "dice": 0.808,
+      "slices": 88,
+      "tumor_slices": 25
+    }
+  ],
+  "confusion_matrix_figure": "/content/NeuroFusion-AI/artifacts/figures/neurofusion_cnn_only_confusion_matrix.png",
+  "qualitative_figure": "/content/NeuroFusion-AI/artifacts/figures/neurofusion_cnn_only_test_examples.png",
+  "evaluation_json": "/content/NeuroFusion-AI/artifacts/metrics/neurofusion_cnn_only_test_eval.json",
+  "display_name": "NeuroFusion Ablation 1: CNN-Only (Residual SE Backbone)",
+  "val_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "val_dice": 0.8384984876347603,
+      "val_iou": 0.7219090795045736
+    },
+    {
+      "threshold": 0.35,
+      "val_dice": 0.8392205887171158,
+      "val_iou": 0.7229802497871805
+    },
+    {
+      "threshold": 0.4,
+      "val_dice": 0.8397586127564907,
+      "val_iou": 0.7237792255899277
+    },
+    {
+      "threshold": 0.45,
+      "val_dice": 0.8403464875922854,
+      "val_iou": 0.7246530783557302
+    },
+    {
+      "threshold": 0.5,
+      "val_dice": 0.8406945796653988,
+      "val_iou": 0.7251709212424418
+    },
+    {
+      "threshold": 0.55,
+      "val_dice": 0.8411955898285427,
+      "val_iou": 0.7259168004927414
+    },
+    {
+      "threshold": 0.6,
+      "val_dice": 0.8416593593974675,
+      "val_iou": 0.7266078128448145
+    },
+    {
+      "threshold": 0.65,
+      "val_dice": 0.8420118722514752,
+      "val_iou": 0.7271334239743875
+    },
+    {
+      "threshold": 0.7,
+      "val_dice": 0.8424166806014473,
+      "val_iou": 0.7277374047158376
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Core Deep Learning & Vision
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.26.0
+scipy>=1.11.0
+opencv-python-headless>=4.9.0
+Pillow>=10.2.0
+tifffile>=2024.2.12
+albumentations>=1.4.0
+scikit-image>=0.22.0
+scikit-learn>=1.4.0
+
+# Data & Configuration
+pandas>=2.1.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+
+# Visualization & Application
+matplotlib>=3.8.0
+plotly>=5.20.0
+streamlit>=1.36.0,<2.0.0
+
+# Experiment Tracking & Model Hosting
+mlflow>=2.12.0
+huggingface_hub>=0.23.0
+kagglehub>=0.2.5
+
+# Testing
+pytest>=8.0.0

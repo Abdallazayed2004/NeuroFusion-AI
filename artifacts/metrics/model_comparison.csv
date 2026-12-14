@@ -1,0 +1,4 @@
+Model,model_key,Threshold,Test Dice,Test IoU,Precision,Recall,Specificity,F1 Score,Pixel Acc (Supp.),Tumor-Slice Dice,Parameters,Size (MB),Inference (ms/slice)
+U-Net (CNN Baseline),unet,0.7,0.8252,0.7024,0.9061,0.7575,0.9989,0.8252,0.9955,0.7916,7763041,88.958,6.972
+NeuroFusion (Hybrid CNN + Multi-Scale Transformer Fusion),neurofusion,0.7,0.7966,0.662,0.9365,0.6931,0.9993,0.7966,0.9951,0.7677,13101753,150.299,11.057
+TransUNet-Inspired (CNN + Bottleneck Transformer),transunet,0.7,0.7263,0.5702,0.9263,0.5973,0.9993,0.7263,0.9938,0.6639,7545057,86.53,5.884

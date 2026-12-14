@@ -1,0 +1,159 @@
+{
+  "dataset_summary": {
+    "dataset_name": "LGG MRI Segmentation (TCIA)",
+    "discovery": {
+      "canonical_root": "/content/NeuroFusion-AI/data/raw/lgg-mri-segmentation/kaggle_3m",
+      "total_patient_dirs": 110,
+      "unique_case_ids": 110,
+      "valid_pairs": 3929,
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unmatched_images_count": 0,
+      "unmatched_masks_count": 0,
+      "dimensions_found": [
+        [
+          256,
+          256,
+          3
+        ]
+      ],
+      "raw_mask_unique_values": [
+        0,
+        255
+      ]
+    },
+    "total_slices": 3929,
+    "total_patients": 110,
+    "tumor_positive_slices": 1373,
+    "empty_mask_slices": 2556,
+    "tumor_positive_slice_pct": 34.95,
+    "mean_tumor_area_pct_when_present": 2.95,
+    "splits_summary": {
+      "train": {
+        "patients": 77,
+        "slices": 2854,
+        "tumor_slices": 993,
+        "empty_slices": 1861
+      },
+      "val": {
+        "patients": 16,
+        "slices": 445,
+        "tumor_slices": 127,
+        "empty_slices": 318
+      },
+      "test": {
+        "patients": 17,
+        "slices": 630,
+        "tumor_slices": 253,
+        "empty_slices": 377
+      }
+    },
+    "leakage_verified": true
+  },
+  "model_comparison": {
+    "best_model_by_test_dice": "unet",
+    "table": [
+      {
+        "Model": "U-Net (CNN Baseline)",
+        "model_key": "unet",
+        "Threshold": 0.7,
+        "Test Dice": 0.8252,
+        "Test IoU": 0.7024,
+        "Precision": 0.9061,
+        "Recall": 0.7575,
+        "Specificity": 0.9989,
+        "F1 Score": 0.8252,
+        "Pixel Acc (Supp.)": 0.9955,
+        "Tumor-Slice Dice": 0.7916,
+        "Parameters": 7763041,
+        "Size (MB)": 88.958,
+        "Inference (ms/slice)": 6.972
+      },
+      {
+        "Model": "NeuroFusion (Hybrid CNN + Multi-Scale Transformer Fusion)",
+        "model_key": "neurofusion",
+        "Threshold": 0.7,
+        "Test Dice": 0.7966,
+        "Test IoU": 0.662,
+        "Precision": 0.9365,
+        "Recall": 0.6931,
+        "Specificity": 0.9993,
+        "F1 Score": 0.7966,
+        "Pixel Acc (Supp.)": 0.9951,
+        "Tumor-Slice Dice": 0.7677,
+        "Parameters": 13101753,
+        "Size (MB)": 150.299,
+        "Inference (ms/slice)": 11.057
+      },
+      {
+        "Model": "TransUNet-Inspired (CNN + Bottleneck Transformer)",
+        "model_key": "transunet",
+        "Threshold": 0.7,
+        "Test Dice": 0.7263,
+        "Test IoU": 0.5702,
+        "Precision": 0.9263,
+        "Recall": 0.5973,
+        "Specificity": 0.9993,
+        "F1 Score": 0.7263,
+        "Pixel Acc (Supp.)": 0.9938,
+        "Tumor-Slice Dice": 0.6639,
+        "Parameters": 7545057,
+        "Size (MB)": 86.53,
+        "Inference (ms/slice)": 5.884
+      }
+    ]
+  },
+  "ablation_comparison": {
+    "best_model_by_test_dice": "neurofusion",
+    "table": [
+      {
+        "Model": "NeuroFusion (Hybrid CNN + Multi-Scale Transformer Fusion)",
+        "model_key": "neurofusion",
+        "Threshold": 0.7,
+        "Test Dice": 0.7966,
+        "Test IoU": 0.662,
+        "Precision": 0.9365,
+        "Recall": 0.6931,
+        "Specificity": 0.9993,
+        "F1 Score": 0.7966,
+        "Pixel Acc (Supp.)": 0.9951,
+        "Tumor-Slice Dice": 0.7677,
+        "Parameters": 13101753,
+        "Size (MB)": 150.299,
+        "Inference (ms/slice)": 10.78
+      },
+      {
+        "Model": "NeuroFusion Ablation 1: CNN-Only (Residual SE Backbone)",
+        "model_key": "neurofusion_cnn_only",
+        "Threshold": 0.7,
+        "Test Dice": 0.7764,
+        "Test IoU": 0.6345,
+        "Precision": 0.9254,
+        "Recall": 0.6687,
+        "Specificity": 0.9992,
+        "F1 Score": 0.7764,
+        "Pixel Acc (Supp.)": 0.9947,
+        "Tumor-Slice Dice": 0.7609,
+        "Parameters": 5973433,
+        "Size (MB)": 68.584,
+        "Inference (ms/slice)": 9.553
+      },
+      {
+        "Model": "NeuroFusion Ablation 2: CNN + Bottleneck Transformer (No Multi-Scale Fusion)",
+        "model_key": "neurofusion_no_multiscale",
+        "Threshold": 0.7,
+        "Test Dice": 0.7571,
+        "Test IoU": 0.6091,
+        "Precision": 0.9134,
+        "Recall": 0.6464,
+        "Specificity": 0.9991,
+        "F1 Score": 0.7571,
+        "Pixel Acc (Supp.)": 0.9942,
+        "Tumor-Slice Dice": 0.7239,
+        "Parameters": 10706617,
+        "Size (MB)": 122.853,
+        "Inference (ms/slice)": 9.398
+      }
+    ]
+  }
+}

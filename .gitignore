@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.streamlit/secrets.toml
+
+# Large datasets and raw downloads
+data/
+*.zip
+*.tar.gz
+neurofusion_colab_bundle.zip
+
+# Large model checkpoints (host via Hugging Face Hub / release artifacts)
+artifacts/checkpoints/*.pt
+artifacts/checkpoints/*.pth
+artifacts/checkpoints/*.safetensors
+!artifacts/checkpoints/.gitkeep
+
+# Experiment tracking runs
+mlruns/
+mlartifacts/
+logs/
+*.log

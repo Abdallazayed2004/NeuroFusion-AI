@@ -1,0 +1,51 @@
+{
+  "dataset_name": "LGG MRI Segmentation (TCIA)",
+  "discovery": {
+    "canonical_root": "/content/NeuroFusion-AI/data/raw/lgg-mri-segmentation/kaggle_3m",
+    "total_patient_dirs": 110,
+    "unique_case_ids": 110,
+    "valid_pairs": 3929,
+    "corrupted_count": 0,
+    "corrupted_files": [],
+    "unmatched_images_count": 0,
+    "unmatched_masks_count": 0,
+    "dimensions_found": [
+      [
+        256,
+        256,
+        3
+      ]
+    ],
+    "raw_mask_unique_values": [
+      0,
+      255
+    ]
+  },
+  "total_slices": 3929,
+  "total_patients": 110,
+  "tumor_positive_slices": 1373,
+  "empty_mask_slices": 2556,
+  "tumor_positive_slice_pct": 34.95,
+  "mean_tumor_area_pct_when_present": 2.95,
+  "splits_summary": {
+    "train": {
+      "patients": 77,
+      "slices": 2854,
+      "tumor_slices": 993,
+      "empty_slices": 1861
+    },
+    "val": {
+      "patients": 16,
+      "slices": 445,
+      "tumor_slices": 127,
+      "empty_slices": 318
+    },
+    "test": {
+      "patients": 17,
+      "slices": 630,
+      "tumor_slices": 253,
+      "empty_slices": 377
+    }
+  },
+  "leakage_verified": true
+}

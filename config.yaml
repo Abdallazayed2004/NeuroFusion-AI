@@ -1,0 +1,68 @@
+# NeuroFusion AI Global Configuration
+
+project:
+  name: "NeuroFusion AI"
+  subtitle: "Hybrid CNN-Transformer Brain Tumor Segmentation System"
+  seed: 42
+  research_disclaimer: >
+    Research prototype for educational and academic investigation only.
+    Not clinically validated and must not be used for medical diagnosis,
+    tumor grading, or treatment planning.
+
+data:
+  dataset_name: "LGG MRI Segmentation (TCIA)"
+  kaggle_handle: "mateuszbuda/lgg-mri-segmentation"
+  raw_dir: "data/raw/lgg-mri-segmentation"
+  processed_dir: "data/processed"
+  splits_file: "artifacts/metrics/patient_splits.json"
+  dataset_summary_file: "artifacts/metrics/dataset_summary.json"
+  image_size: 256
+  in_channels: 3
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  foreground_oversample_prob: 0.65
+
+training:
+  epochs: 20
+  batch_size: 16
+  num_workers: 2
+  learning_rate: 0.0003
+  min_lr: 0.000001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  early_stopping_patience: 6
+  use_amp: true
+  loss:
+    bce_weight: 0.5
+    dice_weight: 0.5
+    smooth: 1.0e-5
+  scheduler:
+    type: "cosine"
+    warmup_epochs: 2
+
+evaluation:
+  default_threshold: 0.5
+  optimize_threshold_on_val: true
+  threshold_grid: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  empty_mask_convention: "both_empty_is_one"
+
+artifacts:
+  root_dir: "artifacts"
+  checkpoints_dir: "artifacts/checkpoints"
+  metrics_dir: "artifacts/metrics"
+  figures_dir: "artifacts/figures"
+  reports_dir: "artifacts/reports"
+
+tracking:
+  use_mlflow: true
+  experiment_name: "NeuroFusion-LGG-Segmentation"
+  local_runs_file: "artifacts/metrics/experiment_runs.json"
+
+hosting:
+  hf_repo_id: ""
+  checkpoint_urls:
+    unet: ""
+    transunet: ""
+    neurofusion: ""
