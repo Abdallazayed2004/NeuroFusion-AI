@@ -22,8 +22,8 @@ Thumbs.db
 .env
 .streamlit/secrets.toml
 
-# Large datasets and raw downloads
-data/
+# Large datasets and raw downloads (root data/ only, never src/data/)
+/data/
 *.zip
 *.tar.gz
 neurofusion_colab_bundle.zip
