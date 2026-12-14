@@ -16,6 +16,7 @@ from app.components.sidebar import render_sidebar
 from app.styles.theme import inject_theme
 from app.utils.app_state import (
     get_checkpoint_status,
+    has_remote_checkpoint,
     load_comparison_results,
     load_dataset_summary,
 )
@@ -65,7 +66,10 @@ with c2:
         render_kpi_card("Best Test Dice", "Pending", "Run train.py & evaluate.py")
 
 with c3:
-    loaded_count = sum(1 for v in ckpt_status.values() if v is not None)
+    loaded_count = sum(
+        1 for k in ("unet", "transunet", "neurofusion")
+        if ckpt_status.get(k) is not None or has_remote_checkpoint(k)
+    )
     render_kpi_card("Trained Models", f"{loaded_count} / 3", "U-Net · TransUNet · NeuroFusion")
 
 with c4:
@@ -106,13 +110,16 @@ with col_right:
         "neurofusion": "Residual-SE CNN + Transformer bottleneck + Cross-Scale Gated Fusion across skip stages.",
     }
     for key in ("unet", "transunet", "neurofusion"):
-        ready = ckpt_status.get(key) is not None
+        local_ready = ckpt_status.get(key) is not None
+        remote_ready = has_remote_checkpoint(key)
+        ready = local_ready or remote_ready
+        ready_lbl = "Checkpoint Ready" if local_ready else "Release Ready (Auto-Download)"
         st.markdown(
             f"""
             <div class="nf-card" style="margin-bottom:0.65rem;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <strong>{MODEL_DISPLAY_NAMES[key]}</strong>
-                    {status_pill(ready, "Checkpoint Ready", "Checkpoint Missing")}
+                    {status_pill(ready, ready_lbl, "Checkpoint Missing")}
                 </div>
                 <div style="color:#94A3B8;font-size:0.85rem;margin-top:0.35rem;">{descriptions[key]}</div>
             </div>

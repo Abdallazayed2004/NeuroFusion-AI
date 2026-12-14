@@ -57,6 +57,11 @@ def get_checkpoint_status() -> Dict[str, Optional[Path]]:
     return discover_checkpoints(get_project_config())
 
 
+def has_remote_checkpoint(model_name: str) -> bool:
+    cfg = get_project_config()
+    return bool(cfg.hosting.hf_repo_id.strip() or cfg.hosting.checkpoint_urls.get(model_name, "").strip())
+
+
 def _read_json(path: Path) -> Optional[Dict[str, Any]]:
     if not path.exists():
         return None

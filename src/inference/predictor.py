@@ -61,10 +61,34 @@ def _try_download_checkpoint(
     url = cfg.hosting.checkpoint_urls.get(model_name, "").strip()
     if url:
         try:
-            import urllib.request
+            tmp_dest = dest_path.with_suffix(".pt.part")
+            try:
+                import requests
 
-            urllib.request.urlretrieve(url, dest_path)
-            if dest_path.exists() and dest_path.stat().st_size > 0:
+                with requests.get(
+                    url,
+                    stream=True,
+                    timeout=60,
+                    headers={"User-Agent": "NeuroFusion-AI/1.0"},
+                ) as resp:
+                    resp.raise_for_status()
+                    with open(tmp_dest, "wb") as out_f:
+                        for chunk in resp.iter_content(chunk_size=1024 * 1024):
+                            if chunk:
+                                out_f.write(chunk)
+            except ImportError:
+                import urllib.request
+
+                req = urllib.request.Request(url, headers={"User-Agent": "NeuroFusion-AI/1.0"})
+                with urllib.request.urlopen(req, timeout=60) as resp, open(tmp_dest, "wb") as out_f:
+                    while True:
+                        chunk = resp.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        out_f.write(chunk)
+
+            if tmp_dest.exists() and tmp_dest.stat().st_size > 0:
+                tmp_dest.replace(dest_path)
                 return dest_path
         except Exception as exc:
             logger.warning("URL checkpoint download failed for %s: %s", model_name, exc)

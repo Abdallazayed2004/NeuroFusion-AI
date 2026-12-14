@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 import torch
 
-from app.utils.app_state import get_checkpoint_status, load_dataset_summary
+from app.utils.app_state import get_checkpoint_status, has_remote_checkpoint, load_dataset_summary
 from src.config.model_configs import MODEL_DISPLAY_NAMES
 
 
@@ -18,10 +18,12 @@ def render_sidebar() -> None:
         st.markdown("**Model Checkpoints**")
         ckpt_status = get_checkpoint_status()
         for key in ("unet", "transunet", "neurofusion"):
-            ready = ckpt_status.get(key) is not None
-            icon = "🟢" if ready else "🟡"
+            local_ready = ckpt_status.get(key) is not None
+            remote_ready = has_remote_checkpoint(key)
+            icon = "🟢" if local_ready else ("🔵" if remote_ready else "🟡")
+            state_txt = "Loaded" if local_ready else ("Release Ready" if remote_ready else "Missing")
             short_name = MODEL_DISPLAY_NAMES[key].split("(")[0].strip()
-            st.markdown(f"{icon} **{short_name}** — `{'Loaded' if ready else 'Missing'}`")
+            st.markdown(f"{icon} **{short_name}** — `{state_txt}`")
 
         st.divider()
         summary = load_dataset_summary()

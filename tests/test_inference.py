@@ -59,6 +59,8 @@ def test_checkpoint_roundtrip_and_predictor(tmp_path: Path) -> None:
 
 def test_missing_checkpoint_raises_explicit_error(tmp_path: Path) -> None:
     cfg = load_config()
+    cfg.hosting.hf_repo_id = ""
+    cfg.hosting.checkpoint_urls = {}
     with pytest.raises(CheckpointNotAvailableError):
         load_model_from_checkpoint(
             "unet",
